@@ -1,0 +1,465 @@
+/* ============================================================
+   STYLEGUIDE + SITE — in twee lagen (@layer)
+   ------------------------------------------------------------
+   @layer zorgt voor een vaste volgorde van specificiteit:
+   - styleguide = basis (variabelen, fonts) — laagste prioriteit
+   - site      = alle echte styling            — hogere prioriteit
+   ============================================================ */
+@layer styleguide, site;
+
+
+/* ============================================================
+   LAAG 1: STYLEGUIDE
+   Hier staan alleen: fonts, kleurvariabelen en basis-instellingen
+   ============================================================ */
+@layer styleguide {
+
+  /* --- FONT: Montserrat (variabel font, 100–1000 gewicht) --- */
+  @font-face {
+    font-family: "Montserrat";
+    font-weight: 100 1000;          /* variabel bereik */
+    font-style: normal;
+    font-display: fallback;          /* toon fallback-font tot custom font klaar is */
+    src:
+      url("assets/fonts/Montserrat.woff2") format("woff2"),
+      url("assets/fonts/Montserrat.ttf") format("truetype");
+  }
+
+  /* --- FONT: Cherry Swash (alleen regular) --- */
+  @font-face {
+    font-family: "Cherry Swash";
+    font-weight: normal;
+    font-style: normal;
+    font-display: fallback;
+    src:
+      url("assets/fonts/CherrySwash-Regular.woff2") format("woff2"),
+      url("assets/fonts/CherrySwash-Regular.ttf") format("truetype");
+  }
+
+  /* --- ROOT: kleurvariabelen voor licht/donker thema ---
+     light-dark() kiest automatisch de juiste waarde
+     op basis van de systeeminstelling van de gebruiker. */
+  html {
+    color-scheme: dark light;        /* vertelt de browser: dark + light zijn beide mogelijk */
+
+    /* Achtergrond */
+    --achtergrond-kleur-mode-licht: #A6CFA4;
+    --achtergrond-kleur-mode-donker: #888266;
+    --achtergrond-kleur: light-dark(
+      var(--achtergrond-kleur-mode-licht),
+      var(--achtergrond-kleur-mode-donker)
+    );
+
+    /* Tekst */
+    --tekst-kleur-mode-licht: #5f654c;
+    --tekst-kleur-mode-donker: #e6e9dd;
+    --tekst-kleur: light-dark(
+      var(--tekst-kleur-mode-licht),
+      var(--tekst-kleur-mode-donker)
+    );
+
+    /* Accentkleur 1 — gebruikt voor header + navigatie */
+    --accent-kleur-1-mode-licht: #F6EBDB;
+    --accent-kleur-1-mode-donker: #b8a48d;
+    --accent-kleur-1: light-dark(
+      var(--accent-kleur-1-mode-licht),
+      var(--accent-kleur-1-mode-donker)
+    );
+
+    /* Accentkleur 2 — gebruikt voor focus-outline */
+    --accent-kleur-2-mode-licht: #b5c3a8;
+    --accent-kleur-2-mode-donker: #b5c3a8;
+    --accent-kleur-2: light-dark(
+      var(--accent-kleur-2-mode-licht),
+      var(--accent-kleur-2-mode-donker)
+    );
+
+    /* Crème-kleur — gebruikt voor tekst op de navigatie
+       (let op: de naam zegt "crème" maar de licht-waarde is blauwachtig #a6d9e2) */
+    --crème-kleur-mode-licht: #a6d9e2;
+    --crème-kleur-mode-donker: #443d30;
+    --crème-kleur: light-dark(
+      var(--crème-kleur-mode-licht),
+      var(--crème-kleur-mode-donker)
+    );
+
+    /* Algemene tokens */
+    --rand-straal: 1rem;             /* standaard border-radius */
+    --font-cherry: "Cherry Swash", serif;
+    --font-montserrat: "Montserrat", sans-serif;
+
+    /* Logo-kleur */
+    --logo-tekst-mode-licht: #5f654c;
+    --logo-tekst-mode-donker: #e8ecdf;
+    --logo-tekst: light-dark(
+      var(--logo-tekst-mode-licht),
+      var(--logo-tekst-mode-donker)
+    );
+
+    /* Alleen voor het woordje "Home" in de navigatie
+       (in beide modes zwart — wellicht expres, wellicht een bug?) */
+    --nav-home-tekst-mode-licht: #030303;
+    --nav-home-tekst-mode-donker: #030303;
+    --nav-home-tekst: light-dark(
+      var(--nav-home-tekst-mode-licht),
+      var(--nav-home-tekst-mode-donker)
+    );
+  }
+}
+
+
+/* ============================================================
+   LAAG 2: SITE
+   Alle echte styling van de pagina's
+   ============================================================ */
+@layer site {
+
+  /* ------------------------------------------------------------
+     BASIS: voorkom horizontaal scrollen op mobiel
+     'clip' is moderner dan 'hidden' (voorkomt scroll-trap)
+     ------------------------------------------------------------ */
+  html,
+  body {
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  /* Toegankelijkheid: duidelijke focus-ring voor knoppen */
+  button:focus-visible {
+    outline: 2px solid var(--accent-kleur-2);
+    outline-offset: 2px;
+  }
+
+  /* ------------------------------------------------------------
+     BODY: basislayout — sticky footer via flexbox
+     ------------------------------------------------------------ */
+  body {
+    margin: 0;
+    font-family: var(--font-montserrat);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;         /* content stapelt verticaal */
+    background: var(--achtergrond-kleur);
+    color: var(--tekst-kleur);
+    padding-bottom: 3.5em;          /* ruimte voor de vaste navigatie onderaan */
+  }
+
+
+  /* ============================================================
+     ZOEKBALK — alleen op veldverkenner.html
+     ============================================================ */
+  .zoekbalk {
+    margin-block: 1rem;             /* ruimte boven én onder */
+  }
+
+  .zoekbalk-veld {
+    width: 100%;
+    max-width: 32rem;
+    padding: 0.6rem 1rem;
+    font-family: var(--font-montserrat, sans-serif);
+    font-size: 1rem;
+    color: #000;                     /* zwarte tekst bij typen */
+    background-color: #fff;
+    border: 2px solid #604832;
+    border-radius: 100px;            /* pil-vorm */
+    outline: none;                   /* eigen focus-styling volgt hieronder niet — let op */
+  }
+
+  .zoekbalk-veld::placeholder {
+    color: rgb(0 0 0 / 0.4);        /* grijze placeholder */
+  }
+
+  /* Toegankelijkheid: verberg tekst visueel, maar houd 'm voor screenreaders */
+  .visueel-verborgen {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+
+  /* ============================================================
+     HEADER — bovenaan elke pagina (logo)
+     ============================================================ */
+  header {
+    display: flex;
+    flex-direction: column;         /* mobiel: logo onder elkaar */
+    justify-content: center;
+    align-items: flex-start;
+    background-color: var(--accent-kleur-1);
+    color: var(--crème-kleur);
+    min-height: 3.5em;
+    padding: 0 1.5em;
+    width: 100%;
+    box-sizing: border-box;
+
+    /* Desktop: logo links, rest rechts */
+    @media (min-width: 48.75em) {   /* ≈ 780px */
+      flex-direction: row;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.5em 1.875em;
+    }
+  }
+
+  /* Logo-tekst in de header (Cherry Swash font) */
+  header .logo {
+    margin: 0;
+    font-family: var(--font-cherry);
+    color: var(--logo-tekst);
+  }
+
+
+  /* ============================================================
+     ASIDE — alleen op veldverkenner.html (kaart + zones)
+     ============================================================ */
+  aside {
+    /* Desktop: twee kolommen — kaart links, zones rechts */
+    @media (min-width: 39.375em) {  /* ≈ 630px */
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+
+
+  /* ============================================================
+     NIEUWS-KAART — alleen op index.html
+     ============================================================ */
+  .Nieuws {
+    margin-block: 2rem;
+  }
+
+  .Nieuws > h2 {
+    margin-bottom: 1rem;
+  }
+
+  /* De klikbare kaart (link om de figuur heen) */
+  .Nieuws > a {
+    display: block;
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--rand-straal, 1rem);
+    text-decoration: none;
+    color: inherit;
+    isolation: isolate;             /* eigen stacking context voor ::after */
+
+    max-width: 28rem;               /* niet te breed op desktop */
+    width: 100%;
+
+    border: 3px solid #b8a48d;      /* bruine rand */
+    box-shadow: 0 4px 20px rgb(0 0 0 / 0.15);  /* ✅ FIX: was ongeldig */
+  }
+
+  /* De figuur met afbeelding + caption */
+  .Nieuws .fotokaart {
+    position: relative;
+    display: block;
+    margin: 0;
+    min-height: 12rem;
+  }
+
+  /* Afbeelding vult de hele figuur */
+  .Nieuws .fotokaart img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;                    /* achter de gradient */
+  }
+
+  /* Gradient-overlay over de afbeelding (donkerbruin → transparant) */
+  .Nieuws .fotokaart::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      to top,
+      rgb(96 72 50 / 0.92) 0%,
+      rgb(96 72 50 / 0.6) 45%,
+      rgb(96 72 50 / 0.15) 100%
+    );
+  }
+
+  /* Tekst onderin de kaart */
+  .Nieuws .fotokaart figcaption {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;      /* tekst onderaan */
+    gap: 0.5rem;
+    min-height: 12rem;
+    padding: 1rem 1.25rem;
+    color: #f6ebdb;
+    font-family: var(--font-montserrat, sans-serif);
+    font-size: 1rem;
+    line-height: 1.35;
+    text-shadow: 0 1px 2px rgb(0 0 0 / 0.35);
+  }
+
+  /* Focus-ring voor toetsenbordnavigatie */
+  .Nieuws > a:focus-visible {
+    outline: 3px solid var(--accent-kleur-2, #5c87cc);
+    outline-offset: 3px;
+  }
+
+
+  /* ============================================================
+     GEBIEDEN — alleen op veldverkenner.html
+     ============================================================ */
+
+  /* Kaart-afbeelding krijgt afgeronde hoeken */
+  .gebieden img {
+    border-radius: var(--rand-straal);
+  }
+
+  /* De lijst met <details>-blokken (12 zones) */
+  .gebieden-lijst {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+  }
+
+  /* Elke <summary> = klikbare kop van een zone */
+  .gebieden-lijst summary {
+    position: relative;
+    background-color: var(--crème-kleur);
+    color: var(--tekst-kleur);
+    padding: 0.5em 2em;
+    font-weight: bold;
+    border-radius: 0;               /* bewust geen afronding */
+  }
+
+  /* Bloemetje vóór de summary-tekst */
+  .gebieden-lijst summary::before {
+    content: "🌼";
+  }
+
+
+  /* ============================================================
+     PLANT-CONTAINERS — per plantsoort een eigen kaartje
+     ------------------------------------------------------------
+     Elke plant heeft een eigen container-class. Ze delen:
+     - een 2×2 grid (afbeelding links, h2 + p rechts)
+     - een eigen achtergrondkleur
+     ============================================================ */
+
+  /* --- Gedeelde grid-layout voor alle plantcontainers --- */
+  .aardbei-container,
+  .Gewone-vlier-container,
+  .Gele-lis-container,
+  .watermunt-container,
+  .sierui-container,
+  .silenetomentosa-container,
+  .lavendel-container,
+  .teunisbloem-container {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    grid-template-rows: repeat(2, 1fr);
+    gap: 8px;
+  }
+
+  /* --- Eigen achtergrondkleur per plant --- */
+  .aardbei-container         { background-color: #c9b39a; }
+  .Gewone-vlier-container    { background-color: #b39d84; }
+  .Gele-lis-container        { background-color: #a8917a; }
+  .watermunt-container       { background-color: #c5b8a3; }
+  .sierui-container          { background-color: #b9a48b; }
+  .silenetomentosa-container { background-color: #9a8a76; }
+  .lavendel-container        { background-color: #d4c8b6; }
+  .teunisbloem-container     { background-color: #b5a48f; }
+
+  /* --- Plantnaam (h2) rechtsboven in de grid --- */
+  .aardbei-container h2,
+  .Gewone-vlier-container h2,
+  .Gele-lis-container h2,
+  .watermunt-container h2,
+  .sierui-container h2,
+  .silenetomentosa-container h2,
+  .lavendel-container h2,
+  .teunisbloem-container h2 {
+    grid-column-start: 2;           /* rechterkolom */
+    grid-row-start: 1;              /* bovenste rij */
+    margin: 0;
+    font-family: var(--font-cherry);
+    color: var(--tekst-kleur);
+  }
+
+  /* --- Plant-afbeelding links, over 2 rijen --- */
+  .aardbei-container img,
+  .Gewone-vlier-container img,
+  .Gele-lis-container img,
+  .watermunt-container img,
+  .sierui-container img,
+  .silenetomentosa-container img,
+  .lavendel-container img,
+  .teunisbloem-container img {
+    grid-row: span 2 / span 2;      /* neemt beide rijen in beslag */
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    height: 9.375em;
+    object-fit: cover;
+    object-position: center;
+    border-radius: var(--rand-straal);
+  }
+
+  /* --- Beschrijving (p) rechtsonder in de grid --- */
+  .aardbei-container p,
+  .Gewone-vlier-container p,
+  .Gele-lis-container p,
+  .watermunt-container p,
+  .sierui-container p,
+  .silenetomentosa-container p,
+  .lavendel-container p,
+  .teunisbloem-container p {
+    grid-column-start: 2;           /* rechterkolom */
+    grid-row-start: 2;              /* onderste rij */
+    margin: 0;
+    color: var(--tekst-kleur);
+  }
+
+
+  /* ============================================================
+     NAVIGATIE — vaste footer-balk onderaan elke pagina
+     ============================================================ */
+  .navigatie {
+    display: flex;
+    justify-content: space-around;
+    padding: 0.625em;
+    position: fixed;                /* blijft onderaan plakken */
+    bottom: 0;
+    inset-inline: 0;                /* links + rechts = 0 */
+    background-color: var(--accent-kleur-1);
+    z-index: 10;
+
+    /* Desktop: meer ruimte tussen de iconen */
+    @media (min-width: 48.75em) {
+      gap: 15em;
+    }
+
+    /* Elke link = icoon + eventueel tekst */
+    a {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.25em;
+      text-decoration: none;
+      color: var(--crème-kleur);
+      font-size: 1em;
+    }
+
+    /* Alleen het woordje "Home" heeft een eigen (zwarte) kleur */
+    .nav-home-tekst {
+      color: var(--nav-home-tekst);
+    }
+  }
+}

@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="styles/style.css">
+    <title>Bloemenveld Frankendael</title>
+</head>
+<body>
+
+<header>
+    <h1 class="logo"> Veldverkenner</h1>
+</header>
+
+<main class="kaart-pagina">
+
+  <div class="zoekbalk">
+    <label for="plant-zoek" class="visueel-verborgen">Zoek een plant</label>
+    <input
+      type="search"
+      id="plant-zoek"
+      class="zoekbalk-veld"
+      placeholder="Zoek een plant…"
+      autocomplete="off"
+    >
+  </div>
+
+    <aside class="gebieden" id="gebieden">
+        <a href="/" class="kaart-wrapper">
+            <img src="assets/Map.png" alt="Kaart van bloemenveld">
+        </a>
+
+
+        <article class="gebieden-header">
+            <h2 class="zones1">12 zones</h2>
+            <p>Klik op de gebieden voor meer info over het gebied</p>
+        
+
+        <ul class="gebieden-lijst"> 
+
+            <li  id="voedseleiland-1">
+                <details >
+                    <summary >Voedseleiland 1</summary>
+                    <div class="aardbei-container">
+                                        <h2>Wilde Aardbei</h2>
+                    <img class="Aardbei" src="assets/Aardbei.jpg" alt="Aardbei">
+                    <p class="aardbei-tekst">Verspreid zich snel via uitlopers.</p>
+                    </div>
+                </details>
+            </li>
+
+
+            <li id="voedseleiland-2">
+                <details>
+                    <summary> Voedseleiland 2</summary>
+                    <div class="Gewone-vlier-container">
+                                    <h2>Gewone Vlier</h2>
+                    <img class="Gewone-vlier" src="assets/GewoneVlier.jpg" alt="GewoneVlier">
+                    <p class="Gewone-vlier-tekst"> Vormt een natuurlijke afscheiding.</p>
+                    </div>
+                </details>
+            </li>
+
+            <li id="waterplantgebied">
+                <details>
+                    <summary> Waterplantgebied</summary>
+                    <div class="Gele-lis-container">
+                                <h2>Gele Lis</h2>
+                    <img class="Gele-lis" src="assets/gele-lis.png" alt="GeleLis">
+                    <p class="Gele-Lis-Tekst">Prachtige gele bloemen boven het water.</p>
+                    </div>
+
+                    <div class="watermunt-container">
+                                <h2>Watermunt</h2>
+                    <img class="watermunt" src="assets/watermunt1.jpg" alt="watermunt">
+                    <p class="watermunt-tekst">Paarse bollen trekken insecten aan.</p>
+                    </div>
+                </details>
+            </li>
+
+            <li id="heuvel-1">
+                <details>
+                    <summary >Heuvel 1</summary>
+                    <div class="aardbei-container">
+                                    <h2>Wilde Aardbei</h2>
+                    <img class="Aardbei" src="assets/Aardbei.jpg" alt="Aardbei">
+                    <p class="aardbei-tekst">Verspreid zich snel via uitlopers.</p>
+                    </div>
+
+                     <div class="Gewone-vlier-container">
+                                    <h2>Gewone Vlier</h2>
+                    <img class="Gewone-vlier" src="assets/GewoneVlier.jpg" alt="GewoneVlier">
+                    <p class="Gewone-vlier-tekst"> Vormt een natuurlijke afscheiding.</p>
+                    </div>
+                </details>
+            </li>
+
+            <li id="heuvel-2">
+                <details>
+                    <summary>Heuvel 2</summary>
+                    <div class="sierui-container">
+                                    <h2>Sierui</h2>
+                    <img class="sierui" src="assets/Sierui.jpg" alt="sierui">
+                    <p class="sierui-tekst">Blikvanger in het voorjaar.</p>
+                    </div>
+
+                    <div class="silenetomentosa-container">
+                                    <h2>silene tomentosa</h2>
+                    <img class="silenetomentosa" src="assets/SileneTomentosa.jpg" alt="silenetomentosa">
+                    <p class="silenetomentosa-tekst">Wellicht geen opzienbare plant, maar toch redelijk zeldzaam.</p>
+                    </div>
+                </details>
+            </li>
+
+            <li id="voedseleiland-3">
+                <details>
+                    <summary> Voedseleiland 3</summary>
+                      <div class="aardbei-container">
+                                    <h2>Wilde Aardbei</h2>
+                    <img class="Aardbei" src="assets/Aardbei.jpg" alt="Aardbei">
+                    <p class="aardbei-tekst">Verspreid zich snel via uitlopers.</p>
+                    </div>
+                </details>
+            </li>
+
+            <li id="voedseleiland-4">
+                <details>
+                    <summary>Voedseleiland 4</summary>
+                        <div class="lavendel-container">
+                                    <h2>echte lavendel</h2>
+                    <img class="lavendel" src="assets/lavendel.webp" alt="lavendel">
+                    <p class="lavendel-tekst">Ideaal voor de droge zones.</p>
+                    </div>
+
+                    <div class="Gewone-vlier-container">
+                                <h2>Gewone Vlier</h2>
+                    <img class="Gewone-vlier" src="assets/GewoneVlier.jpg" alt="GewoneVlier">
+                    <p class="Gewone-vlier-tekst"> Vormt een natuurlijke afscheiding.</p>
+                    </div>
+
+                    <div class="sierui-container">
+                                <h2>Sierui</h2>
+                    <img class="sierui" src="assets/Sierui.jpg" alt="sierui">
+                    <p class="sierui-tekst">Blikvanger in het voorjaar.</p>
+                    </div>
+                </details>
+            </li>
+
+            <li id="heuvel-3">
+                <details>
+                    <summary>Heuvel 3</summary>
+                    <div class="Gele-lis-container">
+                                <h2>Gele Lis</h2>
+                    <img class="Gele-lis" src="assets/gele-lis.png" alt="GeleLis">
+                    <p class="Gele-Lis-Tekst">Prachtige gele bloemen boven het water.</p>
+                    </div>
+              
+                    <div class="Gewone-vlier-container">
+                                <h2>Gewone Vlier</h2>
+                    <img class="Gewone-vlier" src="assets/GewoneVlier.jpg" alt="GewoneVlier">
+                    <p class="Gewone-vlier-tekst"> Vormt een natuurlijke afscheiding.</p>
+                    </div>
+
+                    <div class="watermunt-container">
+                                <h2>Watermunt</h2>
+                    <img class="watermunt" src="assets/watermunt1.jpg" alt="watermunt">
+                    <p class="watermunt-tekst">Paarse bollen trekken insecten aan.</p>
+                    </div>
+                </details>
+            </li>
+
+            <li id="sierlint-1">
+                <details>
+                    <summary>Sierlint 1</summary>
+                    <div class="teunisbloem-container">
+                                <h2>teunisbloem</h2>
+                    <img class="teunisbloem" src="assets/Teunisbloem.jpg" alt="teunisbloem">
+                    <p class="teunisbloem-tekst">Teunisbloem.</p>
+                    </div>
+
+                    <div class="lavendel-container">
+                                    <h2>echte lavendel</h2>
+                    <img class="lavendel" src="assets/lavendel.webp" alt="lavendel">
+                    <p class="lavendel-tekst">Ideaal voor de droge zones.</p>
+                    </div>
+
+                    <div class="sierui-container">
+                                <h2>Sierui</h2>
+                    <img class="sierui" src="assets/Sierui.jpg" alt="sierui">
+                    <p class="sierui-tekst">Blikvanger in het voorjaar.</p>
+                    </div>                    
+                </details>
+            </li>
+
+            <li id="voedseleiland-5">
+                <details>
+                    <summary>Voedseleiland 5</summary>
+                    <div class="teunisbloem-container">
+                                <h2>teunisbloem</h2>
+                    <img class="teunisbloem" src="assets/Teunisbloem.jpg" alt="teunisbloem">
+                    <p class="teunisbloem-tekst">Teunisbloem.</p>
+                    </div>
+
+                    <div class="Gele-lis-container">
+                                <h2>Gele Lis</h2>
+                    <img class="Gele-lis" src="assets/gele-lis.png" alt="GeleLis">
+                    <p class="Gele-Lis-Tekst">Prachtige gele bloemen boven het water.</p>
+                    </div>
+
+                    <div class="lavendel-container">
+                                    <h2>echte lavendel</h2>
+                    <img class="lavendel" src="assets/lavendel.webp" alt="lavendel">
+                    <p class="lavendel-tekst">Ideaal voor de droge zones.</p>
+                    </div>
+
+                    <div class="aardbei-container">
+                                    <h2>Wilde Aardbei</h2>
+                    <img class="Aardbei" src="assets/Aardbei.jpg" alt="Aardbei">
+                    <p class="aardbei-tekst">Verspreid zich snel via uitlopers.</p>
+                     </div>
+
+                    <div class="Gewone-vlier-container">
+                                <h2>Gewone Vlier</h2>
+                    <img class="Gewone-vlier" src="assets/GewoneVlier.jpg" alt="GewoneVlier">
+                    <p class="Gewone-vlier-tekst"> Vormt een natuurlijke afscheiding.</p>
+                    </div>
+
+                    <div class="watermunt-container">
+                                <h2>Watermunt</h2>
+                    <img class="watermunt" src="assets/watermunt1.jpg" alt="watermunt">
+                    <p class="watermunt-tekst">Paarse bollen trekken insecten aan.</p>
+                    </div>
+
+                    <div class="sierui-container">
+                                <h2>Sierui</h2>
+                    <img class="sierui" src="assets/Sierui.jpg" alt="sierui">
+                    <p class="sierui-tekst">Blikvanger in het voorjaar.</p>
+                    </div> 
+
+                    <div class="silenetomentosa-container">
+                                    <h2>silene tomentosa</h2>
+                    <img class="silenetomentosa" src="assets/SileneTomentosa.jpg" alt="silenetomentosa">
+                    <p class="silenetomentosa-tekst">Wellicht geen opzienbare plant, maar toch redelijk zeldzaam.</p>
+                    </div>
+
+                </details>
+            </li>
+
+            <li id="sierlint-2">
+                <details>
+                    <summary>Sierlint 2</summary>
+                    <div class="lavendel-container">
+                                    <h2>echte lavendel</h2>
+                    <img class="lavendel" src="assets/lavendel.webp" alt="lavendel">
+                    <p class="lavendel-tekst">Ideaal voor de droge zones.</p>
+                    </div>
+
+                    <div class="sierui-container">
+                                <h2>Sierui</h2>
+                    <img class="sierui" src="assets/Sierui.jpg" alt="sierui">
+                    <p class="sierui-tekst">Blikvanger in het voorjaar.</p>
+                    </div>
+                </details>
+            </li>
+
+            <li id="sierlint-3">
+                <details>
+                    <summary>Sierlint 3</summary>
+                    <div class="lavendel-container">
+                                    <h2>echte lavendel</h2>
+                    <img class="lavendel" src="assets/lavendel.webp" alt="lavendel">
+                    <p class="lavendel-tekst">Ideaal voor de droge zones.</p>
+                    </div>
+
+                    <div class="Gewone-vlier-container">
+                                <h2>Gewone Vlier</h2>
+                    <img class="Gewone-vlier" src="assets/GewoneVlier.jpg" alt="GewoneVlier">
+                    <p class="Gewone-vlier-tekst"> Vormt een natuurlijke afscheiding.</p>
+                    </div>
+
+                    <div class="sierui-container">
+                                <h2>Sierui</h2>
+                    <img class="sierui" src="assets/Sierui.jpg" alt="sierui">
+                    <p class="sierui-tekst">Blikvanger in het voorjaar.</p>
+                    </div>
+                </details>
+            </li>
+
+        </ul>
+        </article>
+    </aside>
+
+
+</main>
+
+<footer>
+    <nav class="navigatie">
+        <a href="Collectie.html">   
+            <img src="assets/Collectie.svg" alt="Collectie">
+        </a> 
+
+    <a href="index.html">
+    <img src="assets/Home.svg" alt="Home">
+    <span class="nav-home-tekst">Home</span>
+    </a>
+
+        <a href="Nieuws.html">
+            <img src="assets/Nieuws.svg" alt="Nieuws">
+        </a>
+
+
+        <a href="veldverkenner.html">
+            <img src="assets/Veldverkenner1.svg" alt="Veldverkenner">
+        </a>
+    </nav>
+</footer>
+</body>
+</html>
