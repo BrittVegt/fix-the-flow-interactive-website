@@ -25,17 +25,20 @@
     >
   </div>
 
-    <aside class="gebieden" id="gebieden">
-        <a href="/" class="kaart-wrapper">
-            <img src="assets/Map.png" alt="Kaart van bloemenveld">
-        </a>
+<aside class="gebieden" id="gebieden">
+  <div class="kaart-wrapper">
+    <img src="assets/Map.png" alt="Kaart van bloemenveld">
 
+    <!-- Eén bolletje op de kaart, op een vaste plek -->
+    <button class="kaart-bolletje" aria-label="Toon een opdracht"></button>
+  </div>
 
-        <article class="gebieden-header">
-            <h2 class="zones1">12 zones</h2>
-            <p>Klik op de gebieden voor meer info over het gebied</p>
-        
+  <!-- Hier komt de opdracht te staan (leeg tot je klikt) -->
+  <p class="opdracht-tekst"></p>
 
+  <article class="gebieden-header">
+    <h2 class="zones1">12 zones</h2>
+    <p>Klik op de gebieden voor meer info over het gebied</p>
         <ul class="gebieden-lijst"> 
 
             <li  id="voedseleiland-1">
@@ -314,5 +317,6 @@
         </a>
     </nav>
 </footer>
+ <script src="scripts/script.js"></script>
 </body>
 </html>

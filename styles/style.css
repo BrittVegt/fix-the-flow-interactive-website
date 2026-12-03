@@ -108,6 +108,53 @@
 }
 
 
+/* De kaart-wrapper is het referentiepunt voor het bolletje */
+.kaart-wrapper {
+  position: relative;
+  display: block;
+}
+
+.kaart-wrapper img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--rand-straal);
+}
+
+/* Het bolletje: een ronde knop bovenop de kaart */
+.kaart-bolletje {
+  position: absolute;
+  top: 40%;              /* ← pas aan naar de plek op jouw kaart */
+  left: 55%;             /* ← pas aan naar de plek op jouw kaart */
+  width: 2.5em;
+  height: 2.5em;
+  border-radius: 50%;    /* rond */
+  border: 3px solid #fff;
+  background: #604832;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+/* Feedforward: laat zien dat je erop kunt klikken */
+.kaart-bolletje:hover,
+.kaart-bolletje:focus-visible {
+  transform: scale(1.2);
+}
+
+/* De opdracht-tekst onder de kaart */
+.opdracht-tekst {
+  margin-top: 1rem;
+  padding: 1rem 1.25rem;
+  border-radius: var(--rand-straal);
+  background: var(--accent-kleur-2);
+  color: var(--tekst-kleur);
+}
+
+/* Verberg de lege balk zolang er nog geen opdracht is */
+.opdracht-tekst:empty {
+  display: none;
+}
+
 /* ============================================================
    LAAG 2: SITE
    Alle echte styling van de pagina's
