@@ -1,4 +1,4 @@
-// INTERACTIE: Bolletje op de kaart toont een nieuwe opdracht
+// INTERACTIE: Op de kaart komy een stipje die je kan aanklikken
 // 1. Selecteer het bolletje + het tekstveld voor de opdracht
 // 2. Wacht tot iemand op het bolletje klikt
 // 3. Kies een nieuwe opdracht en toon 'm
