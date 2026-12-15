@@ -538,33 +538,29 @@
      OPDRACHTEN-KNOP + PANEEL — naast "12 zones"
      ============================================================ */
 
-.kaart-pagina .zones-rij {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  flex-wrap: nowrap;
-  padding-left: 2em;
-  padding-right: 2em;
-  box-sizing: border-box;
-}
+  .kaart-pagina .zones-rij {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: nowrap;
+    padding-left: 2em;
+    padding-right: 2em;
+    box-sizing: border-box;
+  }
 
-.kaart-pagina .zones-rij .zones1 {
-  margin: 0;
-  padding-left: 0;   /* override de 2em van .gebieden-header h2 */
-  padding-right: 0;
-}
+  .kaart-pagina .zones-rij .zones1 {
+    margin: 0;
+    padding-left: 0;   /* override de 2em van .gebieden-header h2 */
+    padding-right: 0;
+  }
 
   /* Knop ietsje naar beneden op groot scherm */
   .kaart-pagina .zones-rij .opdrachten-knop {
     margin-top: 0.4em;
   }
 
-  .kaart-pagina .zones-rij .zones1 {
-    margin: 0;
-  }
-
-    /* Op smalle schermen: knop iets compacter zodat hij ernaast past */
+  /* Op smalle schermen: knop iets compacter zodat hij ernaast past */
   @media (max-width: 30em) {
     .kaart-pagina .zones-rij {
       gap: 0.5rem;
@@ -579,6 +575,7 @@
       font-size: 1.4rem;
     }
   }
+
   /* De knop zelf */
   .opdrachten-knop {
     display: inline-flex;
@@ -639,5 +636,124 @@
 
   .opdrachten-lijst li:last-child {
     border-bottom: 0;
+  }
+
+
+  /* ============================================================
+     NIEUWS-PAGINA — donkerbruine blokken die naar voren springen
+     ============================================================ */
+
+  /* Content op de nieuwspagina dezelfde inspringing geven */
+  body:has(.nieuws-sectie) main > section {
+    padding-left: 2em;
+    padding-right: 2em;
+    box-sizing: border-box;
+  }
+
+  /* ---------- Nieuws-sectie ---------- */
+  .nieuws-sectie {
+    margin-block: 1.5rem;
+  }
+
+  .nieuws-lijst {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .nieuws-item {
+    /* Elke nieuws-item is een eigen rij met overgang */
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  /* Donkerbruin blok — gebruikt dezelfde kleur als de zone-strepen */
+  .nieuws-blok {
+    background-color: var(--crème-kleur);
+    color: var(--tekst-kleur);
+    padding: 1em 2em;
+    border-radius: 0;               /* bewust geen afronding, zoals de strepen */
+    position: relative;
+  }
+
+  .nieuws-blok h3 {
+    margin: 0 0 0.25em 0;
+    font-family: var(--font-cherry);
+    color: var(--tekst-kleur);
+    font-size: 1.15rem;
+  }
+
+  .nieuws-blok p {
+    margin: 0;
+    color: var(--tekst-kleur);
+    line-height: 1.45;
+  }
+
+  .nieuws-blok a {
+    color: var(--tekst-kleur);
+    text-decoration: underline;
+  }
+
+  /* Hover op nieuws-item: springt naar voren met schaduw */
+  .nieuws-item:hover,
+  .nieuws-item:focus-within {
+    transform: scale(1.03);
+    box-shadow:
+      0 14px 30px rgb(0 0 0 / 0.35),
+      0 4px 10px rgb(0 0 0 / 0.2);
+    z-index: 2;
+    position: relative;
+  }
+
+  /* ---------- Agenda-sectie ---------- */
+  .agenda-sectie {
+    margin-block: 1.5rem;
+  }
+
+  .agenda-lijst {
+    list-style: none;
+    padding-left: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .agenda-item {
+    display: flex;
+    gap: 1rem;
+    align-items: baseline;
+    background-color: var(--crème-kleur);
+    color: var(--tekst-kleur);
+    padding: 0.75em 2em;
+    border-radius: 0;
+    transition:
+      transform 0.25s ease,
+      box-shadow 0.25s ease;
+  }
+
+  /* Hover op agenda-item: springt ook naar voren */
+  .agenda-item:hover,
+  .agenda-item:focus-within {
+    transform: scale(1.03);
+    box-shadow:
+      0 14px 30px rgb(0 0 0 / 0.35),
+      0 4px 10px rgb(0 0 0 / 0.2);
+    z-index: 2;
+    position: relative;
+  }
+
+  .agenda-datum {
+    font-weight: bold;
+    min-width: 8em;
+    font-family: var(--font-montserrat);
+  }
+
+  .agenda-tekst {
+    font-family: var(--font-montserrat);
   }
 }
