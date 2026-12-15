@@ -538,22 +538,47 @@
      OPDRACHTEN-KNOP + PANEEL — naast "12 zones"
      ============================================================ */
 
-  /* "12 zones" + knop naast elkaar */
-  .kaart-pagina .zones-rij {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    flex-wrap: wrap;
-    padding-left: 2em;
-    padding-right: 2em;
-    box-sizing: border-box;
+.kaart-pagina .zones-rij {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: nowrap;
+  padding-left: 2em;
+  padding-right: 2em;
+  box-sizing: border-box;
+}
+
+.kaart-pagina .zones-rij .zones1 {
+  margin: 0;
+  padding-left: 0;   /* override de 2em van .gebieden-header h2 */
+  padding-right: 0;
+}
+
+  /* Knop ietsje naar beneden op groot scherm */
+  .kaart-pagina .zones-rij .opdrachten-knop {
+    margin-top: 0.4em;
   }
 
   .kaart-pagina .zones-rij .zones1 {
     margin: 0;
   }
 
+    /* Op smalle schermen: knop iets compacter zodat hij ernaast past */
+  @media (max-width: 30em) {
+    .kaart-pagina .zones-rij {
+      gap: 0.5rem;
+    }
+
+    .kaart-pagina .zones-rij .opdrachten-knop {
+      padding: 0.4em 0.8em;
+      font-size: 0.9rem;
+    }
+
+    .kaart-pagina .zones-rij .zones1 {
+      font-size: 1.4rem;
+    }
+  }
   /* De knop zelf */
   .opdrachten-knop {
     display: inline-flex;
