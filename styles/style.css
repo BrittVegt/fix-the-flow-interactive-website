@@ -272,8 +272,40 @@
       grid-template-columns: 1fr 1fr;
     }
   }
+  /* Header + losse tekst-elementen inspringen,
+     maar de strepen volle breedte laten lopen */
+  body:has(.kaart-pagina) header,
+  .kaart-pagina > h2,
+  .kaart-pagina > .zoekbalk,
+  .kaart-pagina .gebieden-header h2,
+  .kaart-pagina .gebieden-header p {
+    padding-left: 2em;
+    padding-right: 2em;
+    box-sizing: border-box;
+  }
 
+  /* Container van de strepen: geen marge, volle breedte */
+  .kaart-pagina .gebieden {
+    padding-left: 0;
+    padding-right: 0;
+  }
 
+  /* De lijst met strepen: volle breedte */
+  .kaart-pagina .gebieden-lijst {
+    padding-left: 0;
+    padding-right: 0;
+    margin-left: 0;
+    margin-right: 0;
+    width: 100%;
+  }
+
+  /* De strepen zelf: volle breedte, tekst erin ingesprongen */
+  .kaart-pagina .gebieden-lijst summary {
+    padding: 0.5em 2em;
+    width: 100%;
+    box-sizing: border-box;
+    display: block;
+  }
   /* ============================================================
      NIEUWS-KAART — alleen op index.html
      ============================================================ */
@@ -373,7 +405,7 @@
     margin: 0;
     display: flex;
     flex-direction: column;
-    gap: 0.5rem;
+    gap: 0.2rem;
   }
 
   /* Elke <summary> = klikbare kop van een zone */
@@ -478,9 +510,13 @@
   /* ============================================================
      NAVIGATIE — vaste footer-balk onderaan elke pagina
      ============================================================ */
+  /* ============================================================
+     NAVIGATIE — vaste footer-balk onderaan elke pagina
+     ============================================================ */
   .navigatie {
     display: flex;
     justify-content: space-around;
+    align-items: flex-start;        /* alle items lijnen bovenaan uit, ook met verschillend label */
     padding: 0.625em;
     position: fixed;                /* blijft onderaan plakken */
     bottom: 0;
@@ -493,7 +529,13 @@
       gap: 15em;
     }
 
-    /* Elke link = icoon + eventueel tekst */
+        img,
+    svg {
+      width: 2em;
+      height: 2em;
+      display: block;
+    }
+    /* Elke link = icoon + tekstlabel */
     a {
       display: flex;
       flex-direction: column;
@@ -502,11 +544,15 @@
       text-decoration: none;
       color: var(--crème-kleur);
       font-size: 1em;
+      min-width: 0;
+      flex: 0 1 auto;
     }
 
-    /* Alleen het woordje "Home" heeft een eigen (zwarte) kleur */
-    .nav-home-tekst {
+    /* Alle nav-labels dezelfde kleur (zwart via bestaande variabele) */
+    .nav-label {
       color: var(--nav-home-tekst);
+      line-height: 1.1;
+      text-align: center;
     }
   }
 }
