@@ -30,7 +30,7 @@ if (bolletje && opdrachtTekst) {
 }
 
 
-// OPDRACHTEN-KNOP: toont/verbergt het opdrachten-paneel
+// OPDRACHTEN-KNOP: toont/verbergt het opdrachten-paneell
 
 const opdrachtenKnop = document.getElementById('opdrachten-knop');
 const opdrachtenPaneel = document.getElementById('opdrachten-paneel');
