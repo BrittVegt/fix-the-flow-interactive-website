@@ -756,4 +756,26 @@
   .agenda-tekst {
     font-family: var(--font-montserrat);
   }
+
+    /* ============================================================
+     CONTENT-INSPRINGING — alle pagina's
+     Zorg dat de tekst in <main> op dezelfde linkerrand begint
+     als de header-tekst (2em), net zoals op de veldverkenner-pagina.
+     ============================================================ */
+
+  /* Header-tekst ook op 2em (geldt nu voor alle pagina's) */
+  header {
+    padding-left: 2em;
+    padding-right: 2em;
+    box-sizing: border-box;
+  }
+
+  /* Alle content in <main> dezelfde inspringing geven */
+  main > * {
+    padding-left: 2em;
+    padding-right: 2em;
+    box-sizing: border-box;
+  }
+
+
 }
